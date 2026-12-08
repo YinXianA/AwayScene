@@ -1,8 +1,6 @@
 # Local settings, including the temporary file used for atomic saves
 /AwayScene.ini
 /AwayScene.ini.*.tmp
-/VideoGuard.ini
-/VideoGuard.ini.*.tmp
 
 # Local playback media and the VLC runtime
 /PlayList/

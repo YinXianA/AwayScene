@@ -27,7 +27,6 @@ namespace AwaySceneApp
         public const string DefaultShortcut = "Ctrl+Alt+F9";
         public const string PlaylistSource = "*";
         private const string SettingsFile = "AwayScene.ini";
-        private const string LegacyName = "VideoGuard";
         private static readonly StringComparer NameComparer = StringComparer.OrdinalIgnoreCase;
         private static readonly CultureInfo Invariant = CultureInfo.InvariantCulture;
         private static readonly Encoding Utf8 = new UTF8Encoding(false, true);
@@ -97,7 +96,6 @@ namespace AwaySceneApp
             var result = new GuardSettings();
             string[] lines;
             string path = Path.Combine(root, SettingsFile);
-            if (!File.Exists(path)) path = Path.Combine(root, LegacyName + ".ini");
             try { lines = File.ReadAllLines(path, Utf8); }
             catch (FileNotFoundException) { return result; }
             catch (DirectoryNotFoundException) { return result; }
@@ -105,6 +103,7 @@ namespace AwaySceneApp
             var clips = new SortedDictionary<int, ClipSettings>();
             var assignments = new SortedDictionary<int, DisplayAssignment>();
             bool general = false;
+            bool firstSection = true;
             ClipSettings clip = null;
             DisplayAssignment display = null;
             foreach (string line in lines)
@@ -114,7 +113,9 @@ namespace AwaySceneApp
                 if (text[0] == '[' && text[text.Length - 1] == ']')
                 {
                     string section = text.Substring(1, text.Length - 2).Trim();
-                    general = NameComparer.Equals(section, "AwayScene") || NameComparer.Equals(section, LegacyName);
+                    // Older settings used the product name of that build for their first section.
+                    general = firstSection || NameComparer.Equals(section, "AwayScene");
+                    firstSection = false;
                     clip = null;
                     display = null;
                     int index;
@@ -132,6 +133,7 @@ namespace AwaySceneApp
                         display = new DisplayAssignment();
                         assignments.Add(index, display);
                     }
+                    if (clip != null || display != null) general = false;
                     continue;
                 }
                 int separator = line.IndexOf('=');
