@@ -12,11 +12,11 @@ using System.Windows.Controls.Primitives;
 using System.Windows.Input;
 using System.Windows.Media;
 
-namespace VideoGuardApp
+namespace AwaySceneApp
 {
     internal sealed class DisplayAssignmentView : IDisposable
     {
-        private const string DragFormat = "VideoGuard.LocalClip";
+        private const string DragFormat = "AwayScene.LocalClip";
         private static readonly Brush Accent = new SolidColorBrush(Color.FromRgb(171, 69, 112));
         private static readonly Brush Frame = new SolidColorBrush(Color.FromRgb(83, 73, 81));
         private readonly Grid ui;

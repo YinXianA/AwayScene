@@ -6,7 +6,7 @@ AwayScene 是一款 Windows 多屏视频屏保。离开座位时，按一下快�
 
 *图中的月夜海面和日出山谷是为这份指南制作的演示视频。你可以换成自己的视频。*
 
-**什么时候真正锁屏？** 视频播放期间，Windows 会话仍处于解锁状态，移动鼠标不会打断播放。按键或点击鼠标时，AwayScene 才会请求 Windows 锁屏，之后按这台电脑原有的登录方式返回桌面。如果离席时就要立即锁定，请直接按 `Win + L`。
+**什么时候真正锁屏？** 视频播放期间，Windows 会话仍处于解锁状态，移动鼠标不会打断播放。按键或点击鼠标时，AwayScene 才会请求 Windows 锁屏，之后按这台电脑原有的登录方式返回桌面。
 
 ## 把视频拖到想播放的屏幕上
 
@@ -20,7 +20,7 @@ AwayScene 是一款 Windows 多屏视频屏保。离开座位时，按一下快�
 
 ## 开始使用
 
-**使用 Release 压缩包**时，完整解压后双击 `VideoGuard.exe` 即可启动。发布包会附带 VLC 运行库，无需另行下载。使用源码的读者请先看文末的[自行编译必看](#自行编译必看)。
+从 [GitHub Releases](https://github.com/YinXianA/AwayScene/releases/latest) 下载 **AwayScene 的 Windows 便携版 ZIP**。完整解压后双击 `AwayScene.exe` 即可启动，压缩包已附带 VLC 运行库。使用源码的读者请先看文末的[自行编译必看](#自行编译必看)。
 
 1. **打开设置。** 启动后，在任务栏右侧的通知区域找到程序图标，右键选择「打开设置」。图标可能收在向上箭头里。
 2. **放入视频，再刷新。** 在「播放列表」页点「文件夹」，把视频放进打开的 `PlayList` 文件夹，再回到设置点「刷新」。支持 MP4、MKV、MOV、AVI、TS 和 FLV 文件。
@@ -32,20 +32,20 @@ AwayScene 是一款 Windows 多屏视频屏保。离开座位时，按一下快�
 
 AwayScene 使用 VLC 的播放引擎（libVLC）。编译源码时不需要 VLC，**运行自己编译的程序前，需要手动准备 VLC 运行库**。
 
-1. 在装有 Git 和 .NET Framework 4.8（或 4.8.1）的 Windows 上打开 PowerShell，运行以下命令。编译完成后，仓库根目录会生成 `VideoGuard.exe`。
+1. 在装有 Git 和 .NET Framework 4.8（或 4.8.1）的 Windows 上打开 PowerShell，运行以下命令。编译完成后，仓库根目录会生成 `AwayScene.exe`。
 
    ```powershell
    git clone https://github.com/YinXianA/AwayScene.git
    cd AwayScene
-   powershell.exe -NoProfile -ExecutionPolicy RemoteSigned -File .\VideoGuard\build.ps1
+   powershell.exe -NoProfile -ExecutionPolicy RemoteSigned -File .\AwayScene\build.ps1
    ```
 
 2. 下载 Windows **32 位（win32）** 的 VLC 压缩包。AwayScene 编译为 32 位程序，即使使用 64 位 Windows，也要选这个版本。[从 VideoLAN 下载 vlc-3.0.24-win32.zip](https://download.videolan.org/pub/videolan/vlc/3.0.24/win32/vlc-3.0.24-win32.zip)
-3. 解压 VLC，把 `libvlc.dll`、`libvlccore.dll` 和**整个 `plugins` 文件夹**复制到 `VideoGuard.exe` 的同级目录。按下面的结构放好后，双击 `VideoGuard.exe` 即可启动。
+3. 解压 VLC，把 `libvlc.dll`、`libvlccore.dll` 和**整个 `plugins` 文件夹**复制到 `AwayScene.exe` 的同级目录。按下面的结构放好后，双击 `AwayScene.exe` 即可启动。
 
    ```text
    AwayScene/
-   ├── VideoGuard.exe
+   ├── AwayScene.exe
    ├── libvlc.dll
    ├── libvlccore.dll
    └── plugins/

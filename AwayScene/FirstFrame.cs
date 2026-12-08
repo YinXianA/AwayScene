@@ -9,7 +9,7 @@ using System.Threading.Tasks;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
 
-namespace VideoGuardApp
+namespace AwaySceneApp
 {
     internal static class FirstFrame
     {

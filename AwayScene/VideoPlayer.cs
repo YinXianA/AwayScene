@@ -7,7 +7,7 @@ using System.Runtime.InteropServices;
 using System.Text;
 using System.Windows.Forms;
 
-namespace VideoGuardApp
+namespace AwaySceneApp
 {
     internal sealed class VideoPlayer : IDisposable
     {

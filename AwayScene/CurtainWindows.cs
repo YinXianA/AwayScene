@@ -6,7 +6,7 @@ using System.Drawing;
 using System.Runtime.InteropServices;
 using System.Windows.Forms;
 
-namespace VideoGuardApp
+namespace AwaySceneApp
 {
     internal sealed class CurtainWindows : IDisposable, IMessageFilter
     {
@@ -121,7 +121,7 @@ namespace VideoGuardApp
                 TopMost = true;
                 BackColor = Color.Black;
                 Bounds = displayBounds;
-                Text = "VideoGuard · 显示器 " + display.Number;
+                Text = "AwayScene · 显示器 " + display.Number;
                 VideoSurface = new Panel { Dock = DockStyle.Fill, BackColor = Color.Black };
                 Controls.Add(VideoSurface);
             }

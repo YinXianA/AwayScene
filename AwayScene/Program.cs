@@ -2,11 +2,17 @@ using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Drawing;
+using System.Reflection;
 using System.Runtime.InteropServices;
 using System.Threading;
 using System.Windows.Forms;
 
-namespace VideoGuardApp
+[assembly: AssemblyTitle("AwayScene")]
+[assembly: AssemblyProduct("AwayScene")]
+[assembly: AssemblyVersion("1.0.0.0")]
+[assembly: AssemblyFileVersion("1.0.0.0")]
+
+namespace AwaySceneApp
 {
     internal static class Program
     {
@@ -14,7 +20,7 @@ namespace VideoGuardApp
         private static void Main(string[] args)
         {
             bool first;
-            using (var instance = new Mutex(true, @"Local\VideoGuard.Tray", out first))
+            using (var instance = new Mutex(true, @"Local\AwayScene.Tray", out first))
             {
                 if (!first)
                 {
@@ -35,7 +41,7 @@ namespace VideoGuardApp
                 }
                 catch (Exception ex)
                 {
-                    MessageBox.Show(ex.Message, "VideoGuard 启动失败", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    MessageBox.Show(ex.Message, "AwayScene 启动失败", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 }
             }
         }
@@ -128,13 +134,13 @@ namespace VideoGuardApp
             messages = new MessageWindow(HandleMessage);
             menu = new ContextMenuStrip();
             appIcon = Icon.ExtractAssociatedIcon(Application.ExecutablePath) ?? (Icon)SystemIcons.Application.Clone();
-            tray = new NotifyIcon { Text = "VideoGuard", Icon = appIcon,
+            tray = new NotifyIcon { Text = "AwayScene", Icon = appIcon,
                 ContextMenuStrip = menu };
             playItem = new ToolStripMenuItem("开始播放", null, delegate { StartVideo(); });
             try
             {
                 subscribed = Native.WTSRegisterSessionNotification(messages.Handle, 0);
-                if (!subscribed) throw new Win32Exception(Marshal.GetLastWin32Error(), "Windows 锁屏通知注册失败。请重新启动 VideoGuard。");
+                if (!subscribed) throw new Win32Exception(Marshal.GetLastWin32Error(), "Windows 锁屏通知注册失败。请重新启动 AwayScene。");
                 try { hotkey = Hotkey.Parse(settings.Shortcut); }
                 catch (FormatException) { hotkey = null; }
                 registered = hotkey != null && RegisterShortcut(hotkeyId, hotkey);
@@ -143,11 +149,11 @@ namespace VideoGuardApp
                 menu.Items.Add("打开设置", null, delegate { OpenSettings(); });
                 menu.Items.Add(playItem);
                 menu.Items.Add(new ToolStripSeparator());
-                menu.Items.Add("退出 VideoGuard", null, delegate { if (curtains == null && !pendingLock) ExitThread(); });
+                menu.Items.Add("退出 AwayScene", null, delegate { if (curtains == null && !pendingLock) ExitThread(); });
                 tray.DoubleClick += delegate { OpenSettings(); };
                 UpdateTray();
                 tray.Visible = true;
-                if (!registered) tray.ShowBalloonTip(6000, "VideoGuard", "快捷键未启用。请在托盘菜单的「打开设置」中选择其他组合。", ToolTipIcon.Warning);
+                if (!registered) tray.ShowBalloonTip(6000, "AwayScene", "快捷键未启用。请在托盘菜单的「打开设置」中选择其他组合。", ToolTipIcon.Warning);
             }
             catch { Dispose(); throw; }
         }
@@ -160,7 +166,7 @@ namespace VideoGuardApp
         private void UpdateTray()
         {
             playItem.Text = registered ? "开始播放（" + hotkey.Label + "）" : "开始播放";
-            tray.Text = registered ? "VideoGuard  " + hotkey.Label : "VideoGuard · 快捷键未启用";
+            tray.Text = registered ? "AwayScene  " + hotkey.Label : "AwayScene · 快捷键未启用";
         }
 
         internal void OpenSettings()
@@ -178,7 +184,7 @@ namespace VideoGuardApp
                 catch (Exception ex)
                 {
                     settingsWindow = null;
-                    MessageBox.Show("无法打开设置。\r\n" + ex.GetBaseException().Message, "VideoGuard", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    MessageBox.Show("无法打开设置。\r\n" + ex.GetBaseException().Message, "AwayScene", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                     return;
                 }
             }
@@ -234,7 +240,7 @@ namespace VideoGuardApp
                     EndPresentation();
                     if (change == 8 && playError != null)
                     {
-                        tray.ShowBalloonTip(4500, "VideoGuard", playError, ToolTipIcon.Warning);
+                        tray.ShowBalloonTip(4500, "AwayScene", playError, ToolTipIcon.Warning);
                         playError = null;
                     }
                 }
@@ -360,8 +366,8 @@ namespace VideoGuardApp
 
     internal sealed class MessageWindow : NativeWindow
     {
-        internal const string Title = "VideoGuard.Messages";
-        internal static readonly int OpenSettingsMessage = Native.RegisterWindowMessage("VideoGuard.OpenSettings.70480dbe");
+        internal const string Title = "AwayScene.Messages";
+        internal static readonly int OpenSettingsMessage = Native.RegisterWindowMessage("AwayScene.OpenSettings.70480dbe");
         private readonly Action<int, IntPtr> notify;
         internal MessageWindow(Action<int, IntPtr> notify)
         {

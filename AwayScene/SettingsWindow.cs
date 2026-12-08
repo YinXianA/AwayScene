@@ -17,7 +17,7 @@ using System.Windows.Media.Animation;
 using System.Windows.Media.Imaging;
 using System.Windows.Threading;
 
-namespace VideoGuardApp
+namespace AwaySceneApp
 {
     internal sealed class SettingsWindow : Window
     {
@@ -38,7 +38,7 @@ namespace VideoGuardApp
         {
             this.root = root;
             this.apply = apply;
-            Title = "VideoGuard 设置";
+            Title = "AwayScene 设置";
             Background = Brushes.White;
             WindowStartupLocation = WindowStartupLocation.CenterScreen;
             Rect work = SystemParameters.WorkArea;
@@ -46,7 +46,7 @@ namespace VideoGuardApp
             MinHeight = Math.Min(330, work.Height);
             Width = Math.Min(944, work.Width);
             Height = Math.Min(692, work.Height);
-            using (Stream stream = Resource("VideoGuard.Settings.xaml"))
+            using (Stream stream = Resource("AwayScene.Settings.xaml"))
                 surface = (Grid)XamlReader.Load(stream);
             Content = surface;
 

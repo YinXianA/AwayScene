@@ -4,7 +4,7 @@ using System.Globalization;
 using System.IO;
 using System.Text;
 
-namespace VideoGuardApp
+namespace AwaySceneApp
 {
     public sealed class ClipSettings
     {
@@ -26,7 +26,8 @@ namespace VideoGuardApp
     {
         public const string DefaultShortcut = "Ctrl+Alt+F9";
         public const string PlaylistSource = "*";
-        private const string SettingsFile = "VideoGuard.ini";
+        private const string SettingsFile = "AwayScene.ini";
+        private const string LegacyName = "VideoGuard";
         private static readonly StringComparer NameComparer = StringComparer.OrdinalIgnoreCase;
         private static readonly CultureInfo Invariant = CultureInfo.InvariantCulture;
         private static readonly Encoding Utf8 = new UTF8Encoding(false, true);
@@ -95,7 +96,9 @@ namespace VideoGuardApp
         {
             var result = new GuardSettings();
             string[] lines;
-            try { lines = File.ReadAllLines(Path.Combine(root, SettingsFile), Utf8); }
+            string path = Path.Combine(root, SettingsFile);
+            if (!File.Exists(path)) path = Path.Combine(root, LegacyName + ".ini");
+            try { lines = File.ReadAllLines(path, Utf8); }
             catch (FileNotFoundException) { return result; }
             catch (DirectoryNotFoundException) { return result; }
 
@@ -111,7 +114,7 @@ namespace VideoGuardApp
                 if (text[0] == '[' && text[text.Length - 1] == ']')
                 {
                     string section = text.Substring(1, text.Length - 2).Trim();
-                    general = NameComparer.Equals(section, "VideoGuard");
+                    general = NameComparer.Equals(section, "AwayScene") || NameComparer.Equals(section, LegacyName);
                     clip = null;
                     display = null;
                     int index;
@@ -216,7 +219,7 @@ namespace VideoGuardApp
             if (Clips == null) throw new InvalidDataException("播放列表无效。");
             var names = new HashSet<string>(NameComparer);
             var text = new StringBuilder();
-            text.AppendLine("[VideoGuard]");
+            text.AppendLine("[AwayScene]");
             text.AppendLine("Hotkey=" + shortcut);
             text.AppendLine("Shuffle=" + (Shuffle ? "1" : "0"));
             for (int i = 0; i < Clips.Count; i++)
