@@ -20,18 +20,33 @@ AwayScene 是一款 Windows 多屏视频屏保。离开座位时，按一下快�
 
 ## 开始使用
 
-**从源码编译。** 在装有 Git 和 .NET Framework 4.8（或 4.8.1）的 Windows 上打开 PowerShell，运行以下命令。构建脚本使用 .NET Framework 自带的 C# 编译器，在仓库根目录生成 32 位的 `VideoGuard.exe`。
-
-```powershell
-git clone https://github.com/YinXianA/AwayScene.git
-cd AwayScene
-powershell.exe -NoProfile -ExecutionPolicy RemoteSigned -File .\VideoGuard\build.ps1
-```
-
-**准备播放器。** 下载 `vlc-3.0.24-win32.zip`，解压后将其中的 `libvlc.dll`、`libvlccore.dll` 和整个 `plugins/` 文件夹复制到 `VideoGuard.exe` 旁边，再双击程序。64 位 Windows 也要选 `win32` 包，以匹配程序的位数。[VideoLAN 官方下载目录](https://download.videolan.org/pub/videolan/vlc/3.0.24/win32/)
+**使用 Release 压缩包**时，完整解压后双击 `VideoGuard.exe` 即可启动。发布包会附带 VLC 运行库，无需另行下载。使用源码的读者请先看文末的[自行编译必看](#自行编译必看)。
 
 1. **打开设置。** 启动后，在任务栏右侧的通知区域找到程序图标，右键选择「打开设置」。图标可能收在向上箭头里。
 2. **放入视频，再刷新。** 在「播放列表」页点「文件夹」，把视频放进打开的 `PlayList` 文件夹，再回到设置点「刷新」。支持 MP4、MKV、MOV、AVI、TS 和 FLV 文件。
 3. **保存分配，开始播放。** 在「显示器分配」页把视频拖到相应屏幕，点「保存设置」。离席时按 `Ctrl + Alt + F9`，或在托盘菜单选「开始播放」。要更换启动键，在「快捷键」页点当前组合键，按下新组合后保存即可。
 
 ![从托盘打开设置，在播放列表页打开文件夹并刷新，保存分配后按 Ctrl + Alt + F9 开始播放](docs/images/quick-start.png)
+
+## 自行编译必看
+
+AwayScene 使用 VLC 的播放引擎（libVLC）。编译源码时不需要 VLC，**运行自己编译的程序前，需要手动准备 VLC 运行库**。
+
+1. 在装有 Git 和 .NET Framework 4.8（或 4.8.1）的 Windows 上打开 PowerShell，运行以下命令。编译完成后，仓库根目录会生成 `VideoGuard.exe`。
+
+   ```powershell
+   git clone https://github.com/YinXianA/AwayScene.git
+   cd AwayScene
+   powershell.exe -NoProfile -ExecutionPolicy RemoteSigned -File .\VideoGuard\build.ps1
+   ```
+
+2. 下载 Windows **32 位（win32）** 的 VLC 压缩包。AwayScene 编译为 32 位程序，即使使用 64 位 Windows，也要选这个版本。[从 VideoLAN 下载 vlc-3.0.24-win32.zip](https://download.videolan.org/pub/videolan/vlc/3.0.24/win32/vlc-3.0.24-win32.zip)
+3. 解压 VLC，把 `libvlc.dll`、`libvlccore.dll` 和**整个 `plugins` 文件夹**复制到 `VideoGuard.exe` 的同级目录。按下面的结构放好后，双击 `VideoGuard.exe` 即可启动。
+
+   ```text
+   AwayScene/
+   ├── VideoGuard.exe
+   ├── libvlc.dll
+   ├── libvlccore.dll
+   └── plugins/
+   ```
