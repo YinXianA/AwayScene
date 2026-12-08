@@ -1,0 +1,12 @@
+# Local settings, including the temporary file used for atomic saves
+/VideoGuard.ini
+/VideoGuard.ini.*.tmp
+
+# Local playback media and the VLC runtime
+/PlayList/
+/plugins/
+*.dll
+
+# Build products
+*.exe
+*.pdb

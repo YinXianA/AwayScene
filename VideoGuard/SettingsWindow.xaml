@@ -1,0 +1,306 @@
+<Grid xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      x:Name="Surface" Background="#FFFBFC" TextElement.Foreground="#382D34"
+      TextElement.FontFamily="Segoe UI, Microsoft YaHei UI" TextElement.FontSize="13"
+      SnapsToDevicePixels="True" UseLayoutRounding="True">
+  <Grid.Resources>
+    <SolidColorBrush x:Key="Ink" Color="#382D34"/>
+    <SolidColorBrush x:Key="Muted" Color="#74636D"/>
+    <SolidColorBrush x:Key="Lilac" Color="#AA466F"/>
+    <SolidColorBrush x:Key="NavSelected" Color="#F7DFE9"/>
+    <Style x:Key="ButtonBase" TargetType="Button">
+      <Setter Property="Background" Value="#FFFFFF"/><Setter Property="Foreground" Value="#57434C"/>
+      <Setter Property="BorderBrush" Value="#E8D9E0"/><Setter Property="BorderThickness" Value="1"/>
+      <Setter Property="Padding" Value="12,7"/><Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="HorizontalContentAlignment" Value="Center"/>
+      <Setter Property="VerticalContentAlignment" Value="Center"/>
+      <Setter Property="Template">
+        <Setter.Value><ControlTemplate TargetType="Button">
+          <Grid RenderTransformOrigin=".5,.5">
+            <Grid.RenderTransform><ScaleTransform x:Name="PressScale"/></Grid.RenderTransform>
+            <Border x:Name="Bd" CornerRadius="7" Background="{TemplateBinding Background}"
+                 BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}"/>
+            <Border x:Name="Highlight" CornerRadius="7" Background="#C46A8F" Opacity="0" IsHitTestVisible="False"/>
+            <ContentPresenter Margin="{TemplateBinding Padding}" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                  VerticalAlignment="{TemplateBinding VerticalContentAlignment}" RecognizesAccessKey="True"/>
+          </Grid>
+          <ControlTemplate.Triggers>
+            <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Highlight" Property="Opacity" Value=".13"/></Trigger>
+            <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="Bd" Property="BorderBrush" Value="#AC4E76"/></Trigger>
+            <Trigger Property="IsPressed" Value="True"><Setter TargetName="Highlight" Property="Opacity" Value=".26"/></Trigger>
+            <Trigger Property="IsEnabled" Value="False"><Setter Property="Opacity" Value=".34"/></Trigger>
+            <MultiDataTrigger>
+              <MultiDataTrigger.Conditions><Condition Binding="{Binding IsMouseOver, RelativeSource={RelativeSource Self}}" Value="True"/></MultiDataTrigger.Conditions>
+              <MultiDataTrigger.EnterActions><BeginStoryboard><Storyboard>
+                <DoubleAnimation Storyboard.TargetName="Highlight" Storyboard.TargetProperty="Opacity" To=".13" Duration="0:0:0.13" FillBehavior="Stop" From="0"/>
+              </Storyboard></BeginStoryboard></MultiDataTrigger.EnterActions>
+              <MultiDataTrigger.ExitActions><BeginStoryboard><Storyboard>
+                <DoubleAnimation Storyboard.TargetName="Highlight" Storyboard.TargetProperty="Opacity" From=".13" To="0" Duration="0:0:0.13" FillBehavior="Stop"/>
+              </Storyboard></BeginStoryboard></MultiDataTrigger.ExitActions>
+            </MultiDataTrigger>
+            <MultiDataTrigger>
+              <MultiDataTrigger.Conditions><Condition Binding="{Binding IsPressed, RelativeSource={RelativeSource Self}}" Value="True"/></MultiDataTrigger.Conditions>
+              <MultiDataTrigger.EnterActions><BeginStoryboard><Storyboard>
+                <DoubleAnimation Storyboard.TargetName="PressScale" Storyboard.TargetProperty="ScaleX" To=".964" Duration="0:0:0.1"/>
+                <DoubleAnimation Storyboard.TargetName="PressScale" Storyboard.TargetProperty="ScaleY" To=".964" Duration="0:0:0.1"/>
+              </Storyboard></BeginStoryboard></MultiDataTrigger.EnterActions>
+              <MultiDataTrigger.ExitActions><BeginStoryboard><Storyboard>
+                <DoubleAnimation Storyboard.TargetName="PressScale" Storyboard.TargetProperty="ScaleX" To="1" Duration="0:0:0.13" FillBehavior="Stop"/>
+                <DoubleAnimation Storyboard.TargetName="PressScale" Storyboard.TargetProperty="ScaleY" To="1" Duration="0:0:0.13" FillBehavior="Stop"/>
+              </Storyboard></BeginStoryboard></MultiDataTrigger.ExitActions>
+            </MultiDataTrigger>
+          </ControlTemplate.Triggers>
+        </ControlTemplate></Setter.Value>
+      </Setter>
+    </Style>
+    <Style x:Key="IconButton" TargetType="Button" BasedOn="{StaticResource ButtonBase}">
+      <Setter Property="Padding" Value="0"/><Setter Property="Width" Value="25"/><Setter Property="Height" Value="26"/>
+      <Setter Property="Background" Value="#FFFAFC"/><Setter Property="BorderBrush" Value="#F1DFE7"/>
+    </Style>
+    <Style x:Key="Nav" TargetType="Button" BasedOn="{StaticResource ButtonBase}">
+      <Setter Property="HorizontalContentAlignment" Value="Left"/><Setter Property="Padding" Value="13,10"/>
+      <Setter Property="Background" Value="Transparent"/><Setter Property="BorderBrush" Value="Transparent"/>
+      <Setter Property="Foreground" Value="#694F5C"/><Setter Property="Margin" Value="0,0,0,4"/>
+    </Style>
+    <Style x:Key="Segment" TargetType="RadioButton">
+      <Setter Property="Padding" Value="12,6"/><Setter Property="Foreground" Value="#765D68"/>
+      <Setter Property="Cursor" Value="Hand"/><Setter Property="VerticalContentAlignment" Value="Center"/>
+      <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="RadioButton">
+        <Border x:Name="SegmentBorder" Background="Transparent" BorderBrush="Transparent" BorderThickness="1"
+                CornerRadius="6" Padding="{TemplateBinding Padding}">
+          <Grid>
+            <Border x:Name="SelectionFade" CornerRadius="4" Margin="-5,-3" Background="#F3CDD9"
+                    Opacity="0" IsHitTestVisible="False"/>
+            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+          </Grid>
+        </Border>
+        <ControlTemplate.Triggers>
+          <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="SegmentBorder" Property="Background" Value="#F9E8EF"/></Trigger>
+          <Trigger Property="IsChecked" Value="True"><Setter TargetName="SegmentBorder" Property="Background" Value="White"/>
+            <Setter TargetName="SegmentBorder" Property="BorderBrush" Value="#ECCFD9"/>
+            <Setter Property="FontWeight" Value="SemiBold"/><Setter Property="Foreground" Value="#9B3D63"/></Trigger>
+          <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="SegmentBorder" Property="BorderBrush" Value="#AC4E76"/></Trigger>
+          <MultiDataTrigger>
+            <MultiDataTrigger.Conditions><Condition Binding="{Binding IsChecked, RelativeSource={RelativeSource Self}}" Value="True"/></MultiDataTrigger.Conditions>
+            <MultiDataTrigger.EnterActions><BeginStoryboard><Storyboard>
+              <DoubleAnimation Storyboard.TargetName="SelectionFade" Storyboard.TargetProperty="Opacity"
+                               From=".65" To="0" Duration="0:0:0.15" FillBehavior="Stop"/>
+            </Storyboard></BeginStoryboard></MultiDataTrigger.EnterActions>
+          </MultiDataTrigger>
+        </ControlTemplate.Triggers>
+      </ControlTemplate></Setter.Value></Setter>
+    </Style>
+    <Style x:Key="NumberInput" TargetType="TextBox">
+      <Setter Property="VerticalContentAlignment" Value="Center"/><Setter Property="HorizontalContentAlignment" Value="Center"/>
+      <Setter Property="Padding" Value="3,1"/><Setter Property="Height" Value="29"/>
+      <Setter Property="Background" Value="#FFFBFD"/><Setter Property="BorderBrush" Value="#EBDCE3"/>
+      <Setter Property="Foreground" Value="#563C49"/><Setter Property="SelectionBrush" Value="#E6A9C0"/>
+      <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="TextBox">
+        <Border x:Name="Input" CornerRadius="6" BorderThickness="1" Background="{TemplateBinding Background}"
+                BorderBrush="{TemplateBinding BorderBrush}" Padding="{TemplateBinding Padding}">
+          <ScrollViewer x:Name="PART_ContentHost" VerticalAlignment="Center" HorizontalAlignment="Stretch"/>
+        </Border>
+        <ControlTemplate.Triggers>
+          <Trigger Property="IsKeyboardFocusWithin" Value="True"><Setter TargetName="Input" Property="BorderBrush" Value="#BA6287"/></Trigger>
+        </ControlTemplate.Triggers>
+      </ControlTemplate></Setter.Value></Setter>
+    </Style>
+    <Style x:Key="Small" TargetType="TextBlock"><Setter Property="FontSize" Value="12"/>
+      <Setter Property="Foreground" Value="{StaticResource Muted}"/><Setter Property="VerticalAlignment" Value="Center"/></Style>
+    <Style x:Key="Section" TargetType="TextBlock"><Setter Property="FontSize" Value="18"/>
+      <Setter Property="FontWeight" Value="SemiBold"/><Setter Property="VerticalAlignment" Value="Center"/></Style>
+    <DrawingBrush x:Key="MapGrid" Viewport="0,0,16,16" ViewportUnits="Absolute" TileMode="Tile">
+      <DrawingBrush.Drawing><DrawingGroup>
+        <GeometryDrawing Brush="#FFFAFC" Geometry="M0,0 H16 V16 H0 Z"/>
+        <GeometryDrawing Brush="#EBCFD9"><GeometryDrawing.Geometry><EllipseGeometry Center="8,8" RadiusX=".8" RadiusY=".8"/></GeometryDrawing.Geometry></GeometryDrawing>
+      </DrawingGroup></DrawingBrush.Drawing>
+    </DrawingBrush>
+    <DataTemplate x:Key="MonitorFace">
+      <Grid ClipToBounds="True" Background="#1D1A1D">
+        <Image Source="{Binding Preview.Thumbnail}" Stretch="UniformToFill" RenderOptions.BitmapScalingMode="HighQuality"/>
+        <Border VerticalAlignment="Bottom" Height="49" IsHitTestVisible="False">
+          <Border.Background><LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#00161216" Offset="0"/><GradientStop Color="#CB161216" Offset="1"/></LinearGradientBrush></Border.Background>
+        </Border>
+        <Border Background="#D9231E23" CornerRadius="4" VerticalAlignment="Top" HorizontalAlignment="Left" Margin="6" Padding="5,1">
+          <TextBlock Text="{Binding Badge}" Foreground="White" FontWeight="SemiBold" FontSize="12"/>
+        </Border>
+        <TextBlock Text="{Binding SourceTitle}" Visibility="{Binding Details}" Foreground="White" FontWeight="SemiBold" FontSize="12"
+                   Margin="7,0,7,5" VerticalAlignment="Bottom" TextTrimming="CharacterEllipsis"/>
+      </Grid>
+    </DataTemplate>
+    <Style x:Key="TopTab" TargetType="Button" BasedOn="{StaticResource ButtonBase}">
+      <Setter Property="Margin" Value="2,0"/><Setter Property="Padding" Value="11,6"/><Setter Property="BorderBrush" Value="Transparent"/>
+    </Style>
+    <Style x:Key="TileStyle" TargetType="Button" BasedOn="{StaticResource ButtonBase}">
+      <Setter Property="BorderThickness" Value="2"/><Setter Property="BorderBrush" Value="#EDDDE4"/>
+      <Setter Property="HorizontalContentAlignment" Value="Stretch"/><Setter Property="Padding" Value="3"/>
+      <Style.Triggers><DataTrigger Binding="{Binding Selected}" Value="True">
+        <Setter Property="BorderBrush" Value="#AC446F"/><Setter Property="Background" Value="#FFF0F5"/>
+      </DataTrigger></Style.Triggers>
+    </Style>
+  </Grid.Resources>
+  <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+  <Border Grid.Row="0" Background="White" BorderBrush="#EFDFE6" BorderThickness="0,0,0,1" Padding="18,10">
+    <DockPanel LastChildFill="False">
+      <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="1,0,8,0">
+        <Border CornerRadius="9" Width="31" Height="31" Background="#AE4E77">
+          <Path Data="M2,3 L13,9 L2,15 Z" Width="11" Height="13" Fill="White" Stretch="Fill" VerticalAlignment="Center" HorizontalAlignment="Center" Margin="2,0,0,0"/>
+        </Border>
+        <TextBlock x:Name="BrandName" Text="VideoGuard" FontSize="19" FontWeight="SemiBold" Margin="8,0,0,0" VerticalAlignment="Center"/>
+      </StackPanel>
+      <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+        <Button x:Name="DisplayNav" Content="显示器分配" Style="{StaticResource TopTab}"/>
+        <Button x:Name="ListNav" Content="播放列表" Style="{StaticResource TopTab}"/>
+        <Button x:Name="KeyNav" Content="快捷键" Style="{StaticResource TopTab}"/>
+      </StackPanel>
+    </DockPanel>
+  </Border>
+  <ScrollViewer x:Name="Scroller" Grid.Row="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+    <StackPanel x:Name="Editor" Margin="28,20,28,22">
+      <StackPanel x:Name="DisplayPage">
+        <DockPanel LastChildFill="False" Margin="0,0,0,10">
+          <StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Section}" FontSize="25" Text="显示器分配"/>
+            <TextBlock x:Name="ScreenCount" Style="{StaticResource Small}" Margin="10,3,0,0"/></StackPanel>
+          <Button x:Name="DisplayRefresh" Content="刷新" ToolTip="重新扫描显示器和视频文件夹" DockPanel.Dock="Right" VerticalAlignment="Center"
+                  Style="{StaticResource ButtonBase}" Padding="12,5"/>
+        </DockPanel>
+        <Border Background="White" BorderBrush="#E9D9E1" BorderThickness="1" CornerRadius="11">
+          <StackPanel>
+            <Border CornerRadius="10,10,0,0" Background="{StaticResource MapGrid}" Padding="11,8">
+              <Canvas x:Name="DisplayMap" Height="208" ClipToBounds="True"/>
+            </Border>
+            <Border BorderBrush="#EFE1E7" BorderThickness="0,1,0,0" Padding="10,7">
+              <WrapPanel VerticalAlignment="Center">
+                <StackPanel Orientation="Horizontal" Margin="3,2,9,2">
+                  <TextBlock Style="{StaticResource Small}" Text="显示器" Margin="0,0,6,0"/>
+                  <ComboBox x:Name="MonitorPick" MinWidth="122" MaxWidth="177" Height="27"
+                            VerticalContentAlignment="Center" AutomationProperties.Name="选择显示器"/>
+                </StackPanel>
+                <StackPanel Orientation="Horizontal" Margin="3,2,9,2">
+                  <TextBlock Style="{StaticResource Small}" Text="播放内容" Margin="0,0,6,0"/>
+                  <ComboBox x:Name="SourcePick" MinWidth="130" MaxWidth="176" Height="27"
+                            VerticalContentAlignment="Center" AutomationProperties.Name="分配播放内容"/>
+                </StackPanel>
+                <Button x:Name="ClearScreen" Content="设为黑屏" Padding="9,4" Margin="3,2" Style="{StaticResource ButtonBase}"/>
+              </WrapPanel>
+            </Border>
+          </StackPanel>
+        </Border>
+        <DockPanel LastChildFill="False" Margin="0,19,0,4">
+          <TextBlock Style="{StaticResource Section}" Text="视频素材"/>
+          <TextBlock x:Name="LibraryCount" Style="{StaticResource Small}" Margin="9,1,0,0"/>
+          <Button x:Name="LibraryFolder" Style="{StaticResource ButtonBase}" Content="打开文件夹" Padding="9,4" DockPanel.Dock="Right"/>
+        </DockPanel>
+        <TextBlock x:Name="LibraryHint" Style="{StaticResource Small}" TextWrapping="Wrap" Margin="0,1,0,8"
+                   Text="拖到上方显示器，或先选视频、再点显示器。"/>
+        <ScrollViewer x:Name="LibraryScroll" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+        <ItemsControl x:Name="Library"><ItemsControl.ItemsPanel><ItemsPanelTemplate><WrapPanel/></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+          <ItemsControl.ItemTemplate><DataTemplate>
+            <Button Style="{StaticResource TileStyle}" Width="150" Margin="0,0,8,8" ToolTip="{Binding FileName}" AutomationProperties.Name="{Binding FileName}">
+              <StackPanel>
+                <Grid Height="74" ClipToBounds="True" Background="#F7EAF0">
+                  <TextBlock Text="{Binding PreviewStatus}" Foreground="#876B78" FontSize="11" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                  <Image Source="{Binding Thumbnail}" Stretch="UniformToFill" RenderOptions.BitmapScalingMode="HighQuality"/>
+                </Grid>
+                <TextBlock Text="{Binding FileName}" TextTrimming="CharacterEllipsis" Margin="5,5,5,3"/>
+              </StackPanel>
+            </Button>
+          </DataTemplate></ItemsControl.ItemTemplate>
+        </ItemsControl>
+        </ScrollViewer>
+        <TextBlock x:Name="LibraryEmpty" Style="{StaticResource Small}" TextWrapping="Wrap" Margin="0,6,0,0"
+                   Text="将视频放入 PlayList 文件夹，然后点击“刷新”。" Visibility="Collapsed"/>
+      </StackPanel>
+      <StackPanel x:Name="ListPage" Visibility="Collapsed">
+        <DockPanel x:Name="ListSection" LastChildFill="False">
+          <TextBlock Style="{StaticResource Section}" FontSize="25" Text="播放列表"/>
+          <TextBlock x:Name="FileCount" Style="{StaticResource Small}" Margin="10,3,0,0"/>
+          <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+            <Button x:Name="OpenFolder" Style="{StaticResource ButtonBase}" Padding="9,5" ToolTip="打开 PlayList 文件夹">
+              <StackPanel Orientation="Horizontal"><Path Data="M 1,12 L 1,2 Q 1,1 2,1 L 6,1 L 8,4 L 14,4 Q 15,4 15,5 L 15,12 Q 15,13 14,13 L 2,13 Z"
+                Stroke="#8A6576" StrokeThickness="1.3" Width="16" Height="15" VerticalAlignment="Center"/>
+                <TextBlock Text="文件夹" Margin="5,0,0,0"/></StackPanel>
+            </Button>
+            <Button x:Name="Refresh" Style="{StaticResource ButtonBase}" Padding="9,5" Margin="6,0,0,0" Content="刷新"/>
+          </StackPanel>
+        </DockPanel>
+        <Grid Margin="0,13,0,12"><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+          <TextBlock Text="播放模式" Foreground="#705A65" VerticalAlignment="Center"/>
+          <Border Grid.Column="1" CornerRadius="8" Padding="2" Background="#FAEAF0">
+            <StackPanel Orientation="Horizontal">
+              <RadioButton x:Name="InOrder" GroupName="mode" Style="{StaticResource Segment}" Content="顺序播放"/>
+              <RadioButton x:Name="Shuffle" GroupName="mode" Style="{StaticResource Segment}" Content="随机播放"/>
+            </StackPanel>
+          </Border>
+        </Grid>
+        <Border BorderBrush="#EADDE3" BorderThickness="1" CornerRadius="10" Background="White">
+          <StackPanel>
+            <Border Background="#FFF0F5" CornerRadius="9,9,0,0" Padding="10,8">
+              <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="54"/><ColumnDefinition Width="62"/><ColumnDefinition Width="58"/></Grid.ColumnDefinitions>
+                <TextBlock Style="{StaticResource Small}" Text="视频文件" Margin="3,0,0,0"/>
+                <TextBlock Style="{StaticResource Small}" Text="次数" HorizontalAlignment="Center" Grid.Column="1" ToolTip="总播放次数（含首次）"/>
+                <TextBlock Style="{StaticResource Small}" Text="倍速" HorizontalAlignment="Center" Grid.Column="2"/>
+                <TextBlock Style="{StaticResource Small}" Text="顺序" HorizontalAlignment="Center" Grid.Column="3"/>
+              </Grid>
+            </Border>
+            <ItemsControl x:Name="Rows" HorizontalContentAlignment="Stretch">
+              <ItemsControl.ItemTemplate><DataTemplate>
+                <Border BorderBrush="#F2E8ED" BorderThickness="0,1,0,0" Padding="10,8">
+                  <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="54"/><ColumnDefinition Width="62"/><ColumnDefinition Width="58"/></Grid.ColumnDefinitions>
+                    <Grid Margin="2,0,7,0">
+                      <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                      <TextBlock Text="{Binding Order}" MinWidth="21" Foreground="#986E81" VerticalAlignment="Center" FontSize="12"/>
+                      <Border Grid.Column="1" Width="42" Height="26" Background="#F8EAF0" CornerRadius="3"><Image Source="{Binding Thumbnail}" Stretch="UniformToFill"/></Border>
+                      <TextBlock Text="{Binding FileName}" Grid.Column="2" TextTrimming="CharacterEllipsis"
+                         ToolTip="{Binding FileName}" VerticalAlignment="Center" Margin="5,0,0,0"/>
+                    </Grid>
+                    <TextBox Grid.Column="1" Style="{StaticResource NumberInput}" Width="44" MaxLength="4"
+                       AutomationProperties.Name="总播放次数" ToolTip="1–99 次，含首次"
+                       Text="{Binding Plays, UpdateSourceTrigger=PropertyChanged}"/>
+                    <TextBox Grid.Column="2" Style="{StaticResource NumberInput}" Width="50" MaxLength="10"
+                       AutomationProperties.Name="播放倍速" ToolTip="0.25–4 倍"
+                       Text="{Binding Rate, UpdateSourceTrigger=PropertyChanged}"/>
+                    <StackPanel Grid.Column="3" Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+                      <Button Tag="Up" Style="{StaticResource IconButton}" IsEnabled="{Binding CanUp}" AutomationProperties.Name="上移" ToolTip="上移">
+                        <Path Data="M 1,7 L 6,2 L 11,7" Stroke="#785B69" StrokeThickness="1.5" Width="12" Height="9"/>
+                      </Button>
+                      <Button Tag="Down" Style="{StaticResource IconButton}" Margin="3,0,0,0" IsEnabled="{Binding CanDown}" AutomationProperties.Name="下移" ToolTip="下移">
+                        <Path Data="M 1,2 L 6,7 L 11,2" Stroke="#785B69" StrokeThickness="1.5" Width="12" Height="9"/>
+                      </Button>
+                    </StackPanel>
+                  </Grid>
+                </Border>
+              </DataTemplate></ItemsControl.ItemTemplate>
+            </ItemsControl>
+            <TextBlock x:Name="Empty" Text="将视频放入 PlayList 文件夹，然后点击“刷新”。"
+               TextWrapping="Wrap" Padding="16,24" Foreground="#74636D" HorizontalAlignment="Center" Visibility="Collapsed"/>
+          </StackPanel>
+        </Border>
+        <TextBlock Style="{StaticResource Small}" Text="次数包含首次播放。倍速支持 0.25–4 倍。" Margin="1,8,0,0" TextWrapping="Wrap"/>
+
+      </StackPanel>
+      <StackPanel x:Name="KeyPage" Visibility="Collapsed">
+        <TextBlock x:Name="KeySection" FontSize="25" Style="{StaticResource Section}" Text="启动快捷键"/>
+        <Border Margin="0,10,0,0" Background="White" BorderBrush="#EADDE3" BorderThickness="1" CornerRadius="10" Padding="13,10">
+          <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+            <TextBlock x:Name="KeyHint" Text="开始播放视频" TextWrapping="Wrap" Foreground="#705A65" VerticalAlignment="Center" Margin="0,0,8,0"/>
+            <Button x:Name="Capture" Grid.Column="1" Style="{StaticResource ButtonBase}" FontWeight="SemiBold"
+                    Background="#FDF1F5" Foreground="#994260" BorderBrush="#EFCEDB" Padding="11,6"
+                    ToolTip="点击后按下新的组合键" AutomationProperties.Name="更改启动快捷键"/>
+          </Grid>
+        </Border>
+      </StackPanel>
+    </StackPanel>
+  </ScrollViewer>
+  <Border Grid.Row="2" Background="White" BorderBrush="#EBDCE3" BorderThickness="0,1,0,0" Padding="21,9">
+    <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+      <TextBlock x:Name="Feedback" Margin="0,0,8,0" Visibility="Collapsed" Foreground="#A13252"
+                 TextWrapping="Wrap" VerticalAlignment="Center" MaxHeight="62" FontSize="12"/>
+      <StackPanel Grid.Column="1" Orientation="Horizontal">
+        <Button x:Name="Cancel" Style="{StaticResource ButtonBase}" Content="取消" Padding="18,7" Margin="0,0,8,0"/>
+        <Button x:Name="Save" Style="{StaticResource ButtonBase}" Content="保存设置" Background="#A84970"
+                Foreground="White" BorderBrush="#A84970" FontWeight="SemiBold" Padding="18,7"/>
+      </StackPanel>
+    </Grid>
+  </Border>
+</Grid>
